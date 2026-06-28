@@ -1,0 +1,33 @@
+@startuml
+title So do xu ly De so 4
+
+actor SinhVien as SV
+participant "Shell / Python" as Tool
+database "File CSV" as CSV
+
+== Cau 1 ==
+SV -> Tool : tao marks.csv
+Tool -> CSV : ghi du lieu
+Tool -> CSV : cut cot diem, hoc ky
+CSV --> Tool : mark_extract.csv
+
+== Cau 2 ==
+SV -> Tool : tao marks2.csv
+Tool -> CSV : cat marks.csv + marks2.csv
+CSV --> Tool : all_marks.csv
+Tool -> CSV : grep diem >= 8
+CSV --> Tool : high_scores.csv
+
+== Cau 3 ==
+SV -> Tool : nhap n
+Tool --> SV : in giai thua n
+
+== Cau 4 ==
+SV -> Tool : chay network_info.sh
+Tool --> SV : IP + ten host
+
+== Cau 5 ==
+SV -> Tool : nhap so
+Tool --> SV : chan/le, duong/am
+
+@enduml
